@@ -1,8 +1,8 @@
-# Interaktywny rzut piętra
+# Interaktywny rzut domu
 
 Strona: https://kryniupl.github.io/warszawianka-house/
 
-Strona pokazuje rzut piętra domu. Po wskazaniu miejsca widać wysokość pod sufitem i przekrój pokoju, a dla każdego pokoju powierzchnię, wymiary i zestawienie ścian.
+Strona pokazuje rzut parteru i piętra, przełączane u góry. Parter jest odtworzony z rysunku zamiennego projektu, z wymiarami, oknami i powierzchnią każdego pomieszczenia. Na piętrze po wskazaniu miejsca widać wysokość pod sufitem i przekrój pokoju, a dla każdego pokoju powierzchnię, wymiary i zestawienie ścian.
 
 Wartości są orientacyjne. Przed zamówieniem mebli trzeba zmierzyć pomieszczenia na miejscu.
 
