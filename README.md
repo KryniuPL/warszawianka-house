@@ -1,5 +1,7 @@
 # Interaktywny rzut piętra
 
+Strona: https://kryniupl.github.io/warszawianka-house/
+
 Strona pokazuje rzut piętra domu. Po wskazaniu miejsca widać wysokość pod sufitem i przekrój pokoju, a dla każdego pokoju powierzchnię, wymiary i zestawienie ścian.
 
 Wartości są orientacyjne. Przed zamówieniem mebli trzeba zmierzyć pomieszczenia na miejscu.
@@ -10,4 +12,4 @@ Otwórz `index.html` w przeglądarce. Strona nie wymaga budowania. Z sieci pobie
 
 ## GitHub Pages
 
-Strona jest gotowa do publikacji z gałęzi `main`, katalog główny (`/`).
+Strona publikuje się z gałęzi `main`, katalog główny (`/`), po każdym wypchnięciu zmian.
