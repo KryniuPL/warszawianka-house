@@ -43,7 +43,7 @@ text{font-family:inherit;text-anchor:middle;fill:var(--ink)}.rz text{paint-order
 #prz text{font-size:19px}#prz .sm{font-size:18px;fill:var(--mut)}
 .off,[hidden]{display:none!important}
 .gora{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}.gora h1{margin:0}.kon{display:flex;flex:none;gap:8px}.kon a{display:flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid var(--ln);border-radius:6px;color:var(--ink);font-weight:600;font-size:18px;text-decoration:none}@media(max-width:560px){.gora{flex-wrap:wrap}.kon{margin-left:auto}.kon a{padding:0 14px;font-size:16px}}.kon a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.wiz{margin:0 0 18px}.wiz button{padding:0;border:0;min-height:0;display:block;overflow:hidden;background:var(--floor)}.wiz img{display:block;width:100%;height:100%;object-fit:cover}
+.wiz{margin:0 0 18px}.wiz .ai{margin:8px 0 0;padding-left:10px;border-left:3px solid var(--new);font-size:15px}#lupa .ai{display:none}@media(max-width:900px){#lupa .ai:not([hidden]){display:block;position:fixed;left:12px;bottom:12px;margin:0;padding:6px 10px;border-radius:6px;background:#141413;color:#fff;font-size:15px}}.wiz button{padding:0;border:0;min-height:0;display:block;overflow:hidden;background:var(--floor)}.wiz img{display:block;width:100%;height:100%;object-fit:cover}
 .duz{width:100%;aspect-ratio:3/2;cursor:zoom-in}.kw .duz{aspect-ratio:1}.mini{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}.wiz .mini button{aspect-ratio:3/2;opacity:.6}.wiz .mini button:hover{opacity:1}.wiz .mini button[aria-pressed=true]{opacity:1;border:3px solid var(--new);background:none}
 #lupa{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000d}#lupa::backdrop{background:#000c}#lupa img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
 #lupa button{position:absolute;width:52px;height:52px;padding:0;font-size:26px;line-height:1;color:#fff;background:#222c;border-color:#777}.zam{top:14px;right:14px}.pop{left:14px;top:calc(50% - 26px)}.nas{right:14px;top:calc(50% - 26px)}.jedna .pop,.jedna .nas{display:none}
@@ -89,13 +89,15 @@ footer{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax
 <footer><p><b>Skąd te liczby.</b> Kształt sufitu odtworzyłem z przekrojów A-A i B-B: skos 42°, 112 cm wysokości przy ścianie zewnętrznej i 282 cm pod płaskim sufitem. Model zgadza się z powierzchniami użytkowymi z projektu z dokładnością do 1%.</p>
 <p><b>Powierzchnia użytkowa</b> liczona jest tak jak w projekcie: w całości powyżej 220 cm, w połowie między 140 a 220 cm, wcale poniżej 140 cm.</p>
 <p><b>To wartości orientacyjne.</b> Nie uwzględniają tynku, wykończenia ani belek. Łazienka pochodzi z koncepcji projektantki wnętrz z 24 października 2026. Ściany wewnętrzne mają 10 cm, zewnętrzne 45 cm. Przed zamówieniem mebli zmierz pomieszczenia na budowie.</p></footer></section>
-</main><dialog id="lupa" aria-label="Powiększona wizualizacja"><img alt=""><button type="button" class="zam" aria-label="Zamknij">✕</button><button type="button" class="pop" aria-label="Poprzednia">‹</button><button type="button" class="nas" aria-label="Następna">›</button></dialog>
+</main><dialog id="lupa" aria-label="Powiększona wizualizacja"><img alt=""><p class="ai" hidden>Wizualizacja AI, nie projektantki</p><button type="button" class="zam" aria-label="Zamknij">✕</button><button type="button" class="pop" aria-label="Poprzednia">‹</button><button type="button" class="nas" aria-label="Następna">›</button></dialog>
 <script>
 // Galeria: duży obraz, miniatury i podgląd na pełnym ekranie
 const Galeria=(()=>{
-  const WIZ={dzienny:['salon',4],kuchnia:['kuchnia',4],hol:['hol',1,1],wiatrolap:['wiatrolap',3,1],pokoj:['gabinet',4],lazienka:['lazienka-parter',3,1],kotlownia:['pralnia',2,1],'pietro-lazienka':['lazienka-pietro',5,1]};
+  const WIZ={dzienny:['salon',4],kuchnia:['kuchnia',4],hol:['hol',1,1],wiatrolap:['wiatrolap',3,1],pokoj:['gabinet',4],lazienka:['lazienka-parter',3,1],kotlownia:['pralnia',2,1],'pietro-lazienka':['lazienka-pietro',5,1],
+    // czwarta wartość 1 = wizualizacja AI, z podpisem
+    'pietro-hol':['ai-hol',1,0,1],'pietro-rodzice':['ai-sypialnia-rodzicow',1,0,1],'pietro-garderoba':['ai-garderoba-rodzicow',1,0,1],'pietro-lewy':['ai-pokoj-lewy',1,0,1],'pietro-garderoba2':['ai-garderoba-pokoju-lewego',1,0,1],'pietro-prawy':['ai-pokoj-prawy',1,0,1]};
   const lupa=document.getElementById('lupa'),li=lupa.querySelector('img');let akt=null;
-  const src=(g,i,m='')=>`wizualizacje/${g.f}-${i+1}${m}.jpg`,opis=g=>`${g.nazwa}, wizualizacja ${g.i+1} z ${g.n}`;
+  const src=(g,i,m='')=>`wizualizacje/${g.f}-${i+1}${m}.jpg`,opis=g=>g.ai?`${g.nazwa}, wizualizacja AI, nie projektantki`:`${g.nazwa}, wizualizacja ${g.i+1} z ${g.n}`;
   const rys=g=>{const b=g.el.querySelector('.duz img');b.src=src(g,g.i);b.alt=opis(g);g.el.querySelectorAll('.mini button').forEach((m,i)=>m.setAttribute('aria-pressed',i===g.i));if(lupa.open){li.src=b.src;li.alt=b.alt}};
   const krok=d=>{akt.i=(akt.i+d+akt.n)%akt.n;rys(akt)};
   lupa.querySelector('.zam').onclick=()=>lupa.close();lupa.querySelector('.pop').onclick=()=>krok(-1);lupa.querySelector('.nas').onclick=()=>krok(1);
@@ -103,9 +105,9 @@ const Galeria=(()=>{
   lupa.addEventListener('keydown',e=>{if(akt.n>1&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))krok(e.key==='ArrowRight'?1:-1)});
   return (el,id,nazwa)=>{
     if(el.dataset.id===id)return;el.dataset.id=id;const w=WIZ[id];el.hidden=!w;if(!w){el.innerHTML='';return}
-    const g={el,nazwa,f:w[0],n:w[1],i:0};el.classList.toggle('kw',!!w[2]);
-    el.innerHTML=`<button type="button" class="duz" aria-label="Powiększ wizualizację"><img alt=""></button>`+(g.n>1?`<div class="mini">${Array.from({length:g.n},(_,i)=>`<button type="button" aria-label="Wizualizacja ${i+1}"><img src="${src(g,i,'-m')}" alt=""></button>`).join('')}</div>`:'');
-    el.querySelector('.duz').onclick=()=>{akt=g;lupa.classList.toggle('jedna',g.n<2);lupa.showModal();rys(g)};
+    const g={el,nazwa,f:w[0],n:w[1],i:0,ai:!!w[3]};el.classList.toggle('kw',!!w[2]);
+    el.innerHTML=`<button type="button" class="duz" aria-label="Powiększ wizualizację"><img alt=""></button>`+(g.n>1?`<div class="mini">${Array.from({length:g.n},(_,i)=>`<button type="button" aria-label="Wizualizacja ${i+1}"><img src="${src(g,i,'-m')}" alt=""></button>`).join('')}</div>`:'')+(g.ai?'<p class="ai"><b>Wizualizacja AI, nie projektantki.</b> Zrobił ją Claude według wymiarów z rzutu. Meble i kolory to propozycja.</p>':'');
+    el.querySelector('.duz').onclick=()=>{akt=g;lupa.classList.toggle('jedna',g.n<2);lupa.querySelector('.ai').hidden=!g.ai;lupa.showModal();rys(g)};
     el.querySelectorAll('.mini button').forEach((b,i)=>b.onclick=()=>{g.i=i;rys(g)});rys(g);
   };
 })();
