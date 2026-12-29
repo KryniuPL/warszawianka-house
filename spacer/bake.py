@@ -15,6 +15,11 @@ for m in bpy.data.materials:
     q=b.inputs['Base Color']; col=next((v for a,v in KOL.items() if m.name.startswith(a)),tuple(q.default_value)[:3])
     t=m.node_tree; t.nodes.clear(); o=t.nodes.new('ShaderNodeOutputMaterial'); d=t.nodes.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value=(*col,1); t.links.new(d.outputs[0],o.inputs[0])
 for n in[q for q in('EX0','EX1') if q in bpy.data.objects]: bpy.data.objects[n].hide_render=True
+# obraz z rzutnika jest w spacerze włączany osobno, więc nie może zostawić śladu w świetle ściany
+import bmesh
+for q in bpy.data.objects:
+    if q.type!='MESH' or q.name[:2]!='EM': continue
+    n_={i for i,m in enumerate(q.data.materials) if m.name[:3]=='ekr'}; B=bmesh.new(); B.from_mesh(q.data); F=[f for f in B.faces if f.material_index in n_]; bmesh.ops.delete(B,geom=F,context='FACES'); B.to_mesh(q.data); B.free(); print('usunięte z obrazu',q.name,len(F))
 o=bpy.data.objects[g+k]; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o; me=o.data
 while me.uv_layers: me.uv_layers.remove(me.uv_layers[0])
 b=s.render.bake; b.use_pass_direct=b.use_pass_indirect=True; b.use_pass_color=False
