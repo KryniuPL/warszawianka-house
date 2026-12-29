@@ -139,11 +139,13 @@ def stol(x,y):
 stol(2790,1650)
 NAW0=len(nawie); ogrod_a()
 # trawa: tylko działka i pas dookoła
+CX,CY=KAM[0][:2] if (BASEN or OGRODP) and KAM[0][2]<400 else (-9999,-9999); BL=620 # przy kamerze gęste, losowo obrócone kępki
 trd=[kepka(1700,42,6,'trawa',1.2,.6) for _ in range(3)]; ile=0
 for ix in range(0,59):
     for iy in range(0,33):
         x,y=ix*80+40,iy*80+40
         if x>4700 or (X0-35<x<X1+35 and Y0-35<y<Y1+35) or (XW-30<x<XE+30 and YN-30<y<YS+30) or math.hypot(x-4030,y-1226)<285 or any(wsr(p,x+q,y+w) for p in nawie for q in(-38,0,38) for w in(-38,0,38)): continue
+        if math.hypot(x-CX,y-CY)<BL: continue
         klon(R.choice(trd),x,y,-2,1,R.choice((0,1,2,3))*math.pi/2); ile+=1
 # drobna trawa przy krawędziach nawierzchni
 trm=kepka(420,20,6,'trawa',1.2,.6)
@@ -155,6 +157,12 @@ for ix in range(0,118):
 print('trawa',ile)
 if BASEN or OGRODP: # drobna trawa przy basenie, kręgu, skrzyniach i rabatach
     dr2=kepka(260,11,6,'trawa',1.1,.6); nn=nawie[NAW0:]
+    if CX>-9000:
+        dr3=kepka(95,12,6,'trawa',1.15,.6)
+        for ix in range(-52,53):
+            for iy in range(-52,53):
+                px,py=CX+ix*14+R.uniform(-3,3),CY+iy*14+R.uniform(-3,3)
+                if math.hypot(px-CX,py-CY)<BL+30+R.uniform(0,110) and 60<px<4600 and 60<py<2590 and not zaj(px,py,10): klon(dr3,px,py,-2,1,R.uniform(0,6))
     for p in nn:
         n=len(p); zn=1 if sum(p[i][0]*p[(i+1)%n][1]-p[(i+1)%n][0]*p[i][1] for i in range(n))>0 else -1
         for i in range(n):
@@ -178,6 +186,9 @@ if ZAT: # obrzeże i trawa przy krawędzi zatoczki
                 if not wsr(doj,px,py) and not wsr(taras,px,py) and not wsr(pod2,px,py) and py<2600: klon(drob,px,py,-2,1,R.uniform(0,6))
 
 zywoplot(45,40,4470 if ALTANA else 4660 if FR else 4560,40); zywoplot(45,100,25,2630); zywoplot(40,2625,4690,2618)
+if BASEN or OGRODP: # druga, ciaśniejsza warstwa liści od strony ogrodu
+    for i in range(150): klon(R.choice(tuja),60+i*31,2612+R.uniform(-6,6),R.uniform(70,112),1,R.uniform(0,6),R.uniform(.8,1.02))
+    for i in range(80): klon(R.choice(tuja),55+R.uniform(-6,6),110+i*31,R.uniform(70,112),1,R.uniform(0,6),R.uniform(.8,1.02))
 nis=[liscie(2600,34,34,34,'lisc',3.6,.75) for _ in range(2)]
 for a,b in((640,1080),(1375,2570)) if ALTANA else ((110,230),(640,1080),(1375,2570)) if FR else ((30,170),(640,1080),(1375,2570)):
     for i in range(int((b-a)/46)+1): klon(R.choice(nis),4695+S5+15*FR,a+i*46,34,1,R.uniform(0,6),1.2)

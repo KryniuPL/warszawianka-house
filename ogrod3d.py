@@ -48,7 +48,7 @@ def ogrod_a():
             for k in range(6): mesh('o',[F(u,v,z) for u,v,z in((24,-28+k*9.6,28),(24,-20+k*9.6,28),(48,-20+k*9.6,88),(48,-28+k*9.6,88),(27,-28+k*9.6,28),(27,-20+k*9.6,28),(51,-20+k*9.6,88),(51,-28+k*9.6,88))],[(0,1,2,3),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],'daby')
             for v in(-34,31): deska(-26,v,52,34,v+9,55); deska(-24,v+2,0,-18,v+7,52); deska(28,v+2,0,34,v+7,52)
         for i,(x,y) in enumerate(PLY):
-            a=PLY[max(i-1,0)]; b=PLY[min(i+1,len(PLY)-1)]; t=math.atan2(b[1]-a[1],b[0]-a[0]); c,s=math.cos(t),math.sin(t); p=[(x+c*u-s*v,y+s*u+c*v) for u,v in((-17.5,-25),(17.5,-25),(17.5,25),(-17.5,25))]; plyta(p,5,'plytyog',6); PLYP.append(p)
+            a=PLY[max(i-1,0)]; b=PLY[min(i+1,len(PLY)-1)]; t=math.atan2(b[1]-a[1],b[0]-a[0]); c,s=math.cos(t),math.sin(t); p=[(x+c*u-s*v,y+s*u+c*v) for u,v in((-17.5,-25),(17.5,-25),(17.5,25),(-17.5,25))]; plyta(p,3.4,'plytyog',6); PLYP.append(p)
         for x,y in SKR:
             box(x,y,-2,x+180,y+80,48,'dabx',.5); box(x+5,y+5,30,x+175,y+75,49,'kora',0); nawie.append([(x,y),(x+180,y),(x+180,y+80),(x,y+80)])
 def ogrod_b():
