@@ -11,7 +11,7 @@ KOL={'orzech':(.045,.024,.015),'podloga':(.10,.052,.029),'dab':(.50,.36,.23),'ma
 for m in bpy.data.materials:
     if not m.node_tree: continue
     b=m.node_tree.nodes.get('Principled BSDF')
-    if b is None or m.name in('led','abazur','zarowka','ogien'): continue
+    if b is None or m.name in('led','abazur','zarowka','ogien') or m.name[:3]=='ekr' and m.name[3:4].isdigit(): continue
     q=b.inputs['Base Color']; col=next((v for a,v in KOL.items() if m.name.startswith(a)),tuple(q.default_value)[:3])
     t=m.node_tree; t.nodes.clear(); o=t.nodes.new('ShaderNodeOutputMaterial'); d=t.nodes.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value=(*col,1); t.links.new(d.outputs[0],o.inputs[0])
 for n in[q for q in('EX0','EX1') if q in bpy.data.objects]: bpy.data.objects[n].hide_render=True
