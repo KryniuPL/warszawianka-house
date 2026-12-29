@@ -6,6 +6,8 @@ Strona pokazuje rzut parteru, rzut piętra i plan działki, przełączane u gór
 
 Po wybraniu pomieszczenia obok rzutu pojawiają się jego wizualizacje (folder `wizualizacje`). Pliki z przedrostkiem `ai-` to wizualizacje zrobione przez AI (Claude) według rzutów i elewacji, a nie przez projektantkę. Są tak podpisane na stronie i na samych obrazach.
 
+W folderze `spacer` jest spacer 3D po parterze i piętrze. Model zrobiło AI (Claude) według rzutów, koncepcji i wizualizacji projektantki, a meble są uproszczone. Spacer wymaga serwera (GitHub Pages wystarczy), nie działa po otwarciu pliku z dysku. Używa biblioteki three.js (licencja MIT), dołączonej do `spacer.js`.
+
 Wartości są orientacyjne. Przed zamówieniem mebli trzeba zmierzyć pomieszczenia na miejscu.
 
 ## Uruchomienie
