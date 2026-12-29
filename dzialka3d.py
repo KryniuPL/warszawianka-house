@@ -70,7 +70,7 @@ for y in(1025,1402): sc('x',y,y+25,3920,4002,[],262,zE(1025)-20)
 box(3920,1022,213,4031,1430,250,'kolumna',.8); box(3920,1016,250,4037,1436,264,'kolumna',1)
 for y in(1062.5,1389.5):
     x=3996; box(x-28,y-28,-4,x+28,y+28,22,'kolumna',.8); walec(x,y,22,190,22.5,'kolumna',n=64); walec(x,y,190,197,23,'kolumna',27,n=64); box(x-30,y-30,197,x+30,y+30,213,'kolumna',.8)
-for a,b in((1040,1140),(1312,1412)): box(XE,a,-4,XE+3,b,213,'cegla',0)
+for a,b in((1040,1140),(1312,1412)): box(XE,a,-4,XE+3,b,213,'cokol',0)
 # drzwi wejściowe z doświetlem
 box(XE-14,1146,0,XE-10,1306,212,'dabz',0); box(XE-10.5,1262,12,XE-8.5,1296,200,'szyba',0); box(XE-10.5,1186,100,XE-8.5,1222,190,'szyba',0); rura([(XE-9,1246,60),(XE-4,1246,60),(XE-4,1246,140),(XE-9,1246,140)],1.2,'czern'); rura([(XE,1140,0),(XE,1140,218),(XE,1312,218),(XE,1312,0)],5.5,'kolumna')
 # cokół z cegły
@@ -93,7 +93,7 @@ for s,X in((-1,XW),(1,XE)):
     e=YD+s*536; z=zM(YD+530)-3; g0,g1=(960,1492) if s<0 else (1000,1452); rynna(e,Y0d,e,g0,z); rynna(e,g1,e,Y1d,z)
     for y in(YN+14,YS-14): rura([(e,y,z-5),(e,y,z-14),(X+s*7,y,z-66),(X+s*7,y,-46)],4.5,'rynna')
 for y0,y1 in((1370-50,1370+50),(675,735)): # kominy na kalenicy
-    box(YD-22,y0,700,YD+22,y1,842,'cegla',0); box(YD-28,y0-6,842,YD+28,y1+6,850,'kolumna',.5); box(YD-24,y0-2,850,YD+24,y1+2,863,'cegla',0)
+    box(YD-22,y0,700,YD+22,y1,842,'cokol',0); box(YD-28,y0-6,842,YD+28,y1+6,850,'kolumna',.5); box(YD-24,y0-2,850,YD+24,y1+2,863,'cokol',0)
 box(XW+25,YN+25,-40,XE-25,YS-25,250,'czern',0); box(2960,1015,-40,XW+30,1437,480,'czern',0)
 dom=set(bpy.data.objects)-przed
 for o in dom: o.location.z+=.53
