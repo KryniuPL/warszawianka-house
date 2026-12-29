@@ -217,6 +217,7 @@ if FR: exec(open('./ogrodzenie.py').read())
 if W!='frontnoc':
     exec(wyt('# niebo z chmurami','slonce(*'))
     slonce(*((1,-.35,38) if W in('wjazd','zpodjazdu','front','frontalt') else (-.35,.95,45) if W in('wiata','altpodworko') else (.35,.9,38) if W in('zpoludnia','zrogu') else (-.25,.95,40) if W in('basen','lot','krag','sciezka','ztarasu') else (-.75,.75,36)),3.6,(1,.89,.74))
+if W=='altpodworko': exec(open('./popr_altana.py').read())
 kam=kamera(*KAM[0],*KAM[1],KAM[2])
 kam.shift_y={'front':.09,'frontalt':.085,'frontnoc':.07,'wiata':.03,'altpodworko':.04}.get(W,0) # pionowe krawędzie zostają pionowe, mniej pustej drogi
 s0=time.time(); render(sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]),float(sys.argv[6])); print('czas',round(time.time()-s0))
