@@ -8,7 +8,7 @@ Po wybraniu pomieszczenia obok rzutu pojawiają się jego wizualizacje (folder `
 
 W folderze `spacer` jest spacer 3D po parterze, piętrze i strychu, z oboma układami piętra (`spacer/?uklad=biblioteka` otwiera wariant). Model zrobiło AI (Claude) według rzutów, koncepcji i wizualizacji projektantki, a meble są uproszczone. Spacer wymaga serwera (GitHub Pages wystarczy), nie działa po otwarciu pliku z dysku. Używa biblioteki three.js (licencja MIT), dołączonej do `spacer.js`.
 
-Zakładka `Instalacje` ma cztery schematy: wod-kan (`#wodkan`), elektryka (`#elektryka`), sieć LAN (`#lan`) i kino w sypialni (`#kino`). Zrobiło je AI (Claude), nie są to projekty branżowe. PDF-y do druku są w folderze `schematy`. Doprowadzenie internetu, wody, prądu i kanalizacji jest na planie działki, w warstwie „Przyłącza”.
+Zakładka `Instalacje` ma pięć schematów: wod-kan (`#wodkan`), elektryka (`#elektryka`), sieć LAN (`#lan`), alarm i kamery (`#alarm`) oraz kino w sypialni (`#kino`). Zrobiło je AI (Claude), nie są to projekty branżowe. PDF-y do druku są w folderze `schematy`. Doprowadzenie internetu, wody, prądu i kanalizacji jest na planie działki, w warstwie „Przyłącza”.
 
 Wartości są orientacyjne. Przed zamówieniem mebli trzeba zmierzyć pomieszczenia na miejscu.
 
