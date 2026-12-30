@@ -8,6 +8,8 @@ Po wybraniu pomieszczenia obok rzutu pojawiają się jego wizualizacje (folder `
 
 W folderze `spacer` jest spacer 3D po parterze, piętrze i strychu, z oboma układami piętra (`spacer/?uklad=biblioteka` otwiera wariant). Model zrobiło AI (Claude) według rzutów, koncepcji i wizualizacji projektantki, a meble są uproszczone. Spacer wymaga serwera (GitHub Pages wystarczy), nie działa po otwarciu pliku z dysku. Używa biblioteki three.js (licencja MIT), dołączonej do `spacer.js`.
 
+Widok `LAN` (`#lan`, `#lan-pietro`) to propozycja domowej sieci: szafka pod schodami, gniazda, punkty Wi-Fi i trasy kabli. Zrobiło ją AI (Claude), nie jest to projekt branżowy. Doprowadzenie internetu jest na planie działki, w warstwie „Przyłącza”.
+
 Wartości są orientacyjne. Przed zamówieniem mebli trzeba zmierzyć pomieszczenia na miejscu.
 
 ## Uruchomienie
