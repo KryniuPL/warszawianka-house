@@ -1,4 +1,4 @@
-# Interaktywny rzut domu
+# Dragan's House
 
 Strona: https://kryniupl.github.io/warszawianka-house/
 
