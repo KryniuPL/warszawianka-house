@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dragan's House: spacer 3D po działce</title><meta name="description" content="Spacer 3D po działce: ogrodzenie, podjazd, dom z zewnątrz, garaż i ogród."><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a1a19;--ink:#f4f4f0;--mut:#b9b9b1;--ln:#96968f;--new:#ff7a3d;--pl:#1a1a19d9}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.45 "Hanken Grotesk",system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas#c:active{cursor:grabbing}
+button,.w{font:inherit;font-weight:500;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--ln);background:var(--pl);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+:focus-visible{outline:3px solid var(--new);outline-offset:2px}[hidden]{display:none!important}
+.gora{position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:space-between;gap:8px;pointer-events:none}.gora>*{pointer-events:auto}
+#gdzie{gap:8px;min-width:0}#nazwa{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gdzie::after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+.dol{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:grid;gap:6px;justify-items:end;pointer-events:none}
+#mapa{width:clamp(120px,17vw,190px);background:var(--pl);border-radius:6px;padding:6px}
+.ai{font-size:14px;background:var(--pl);border-radius:4px;padding:3px 8px;max-width:min(62vw,340px);text-align:right}
+#joy{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:#1a1a1980;border:1px solid #ffffff59;touch-action:none;display:none;place-items:center}#joy i{width:48px;height:48px;border-radius:50%;background:#f4f4f0d9}
+#pod{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--pl);border-radius:6px;padding:10px 16px;text-align:center;width:max-content;max-width:calc(100vw - 24px);pointer-events:none;transition:opacity .5s}#pod.x{opacity:0}.dot{display:none}
+@media(pointer:coarse){#joy{display:grid}.dot{display:inline}.mys{display:none}}
+body:not(.ok) :is(.akc,#pod,.dol,#joy,#gdzie){visibility:hidden}
+#czern{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .17s}#czern.x{opacity:1}
+#lad{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;pointer-events:none}#lad h1{font-size:30px;font-weight:500;margin:0;letter-spacing:-.01em;line-height:1.1}#stan{margin:0;color:var(--mut);max-width:36ch}#pasek{width:220px;height:6px;border-radius:3px;background:#3a3a38;overflow:hidden}#pasek i{display:block;height:100%;width:0;background:var(--new)}.blad #pasek{display:none}
+dialog{border:0;border-radius:8px;background:#272725;color:var(--ink);padding:20px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#000a}
+dialog h2{font-size:18px;font-weight:600;margin:0 0 8px}dialog div+h2{margin-top:18px}dialog div{display:flex;flex-wrap:wrap;gap:8px}dialog button{background:transparent}dialog button[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.zam{margin-top:20px}#uklad{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:3px}dialog a+h2{margin-top:10px}
+.akc{position:fixed;left:50%;transform:translateX(-50%);bottom:max(28px,env(safe-area-inset-bottom));display:flex;gap:8px}.akc>*{background:var(--ink);color:var(--bg);border-color:var(--ink);white-space:nowrap}
+.prz{display:flex;gap:6px;pointer-events:auto}.prz button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#mapa{width:clamp(170px,22vw,270px)}
+@media(max-width:700px){.akc{bottom:auto;top:148px}.prz{flex-direction:column;align-items:end}.ai{max-width:46vw}}
+@media(prefers-reduced-motion:reduce){#czern,#pod{transition:none}}
+</style></head><body>
+<canvas id="c" aria-label="Widok 3D działki"></canvas><div id="czern"></div>
+<div class="gora"><a class="w" id="rzut" href="../#dzialka">Plan działki</a><button type="button" id="gdzie" aria-haspopup="dialog"><span id="nazwa">Miejsca</span></button></div>
+<p id="pod" style="margin:0"><span class="mys">Przeciągnij, żeby się rozejrzeć. Kliknij ziemię albo użyj klawiszy WASD, żeby iść. Z klawiszem Shift idziesz szybciej.</span><span class="dot">Przeciągnij, żeby się rozejrzeć. Dotknij ziemi albo użyj gałki, żeby iść.</span></p>
+<div class="dol"><div class="prz" role="group" aria-label="Co pokazać"><button type="button" id="t-ogp" aria-pressed="false">Projekt ogrodu</button><button type="button" id="t-bas" aria-pressed="false">Basen</button></div><canvas id="mapa" width="460" height="222" aria-hidden="true"></canvas><span class="ai">Model AI, wnętrze garażu to propozycja</span></div>
+<div class="akc"><button type="button" id="brama" hidden>Otwórz bramę garażu</button><a class="w" id="dodomu" href="../spacer/#wiatrolap" hidden>Wejdź do domu</a></div>
+<div id="joy" aria-hidden="true"><i></i></div>
+<div id="lad" role="status"><h1>Dragan's House</h1><div id="pasek"><i></i></div><p id="stan">Wczytuję działkę…</p></div>
+<dialog id="lista" aria-label="Miejsca na działce"><h2>Miejsca na działce</h2><div id="miejsca"></div><button type="button" class="zam">Zamknij</button></dialog>
+<script type="module" src="dzialka.js"></script></body></html>
