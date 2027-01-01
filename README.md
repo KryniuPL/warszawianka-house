@@ -12,7 +12,7 @@ W folderze `spacer-dzialka` jest spacer 3D po działce: ogrodzenie, podjazd, dom
 
 Zakładka `Instalacje` domu ma siedem schematów: wod-kan (`#wodkan`), elektryka (`#elektryka`), ogrzewanie i chłodzenie (`#ogrzewanie`), rekuperacja (`#rekuperacja`), sieć LAN (`#lan`), kamery (`#kamery`) oraz kino w sypialni (`#kino`). Zrobiło je AI (Claude), nie są to projekty branżowe. PDF-y do druku są w folderze `schematy`.
 
-Instalacje garażu są osobno: `#elektryka-garaz`, `#wodkan-garaz`, `#elektryka-piwnica` i `#wodkan-piwnica`. Dla samego garażu są na razie tylko przyłącza i miejsca urządzeń, szczegółowe schematy powstaną później. Wnętrze garażu jest odtworzone z planu działki, a nie z rzutu projektu G57c. Podcień z przodu (murowany szczyt na dwóch kolumnach, 1,2 m przed bramą) to zmiana względem G57c, do policzenia przez konstruktora. Doprowadzenie internetu, wody, prądu i kanalizacji jest na planie działki, w warstwie „Przyłącza”.
+Instalacje garażu są osobno: `#elektryka-garaz`, `#wodkan-garaz`, `#elektryka-piwnica` i `#wodkan-piwnica`. Elektryka garażu ma też rysunek światła, schemat rozdzielnicy i uwagi (`#elektryka-garaz-swiatlo`, `#elektryka-garaz-rozdzielnica`, `#elektryka-garaz-lista`). To też propozycja, do sprawdzenia przez elektryka i hydraulika. Wnętrze garażu jest odtworzone z planu działki, a nie z rzutu projektu G57c. Podcień z przodu (murowany szczyt na dwóch kolumnach, 1,2 m przed bramą) to zmiana względem G57c, do policzenia przez konstruktora. Doprowadzenie internetu, wody, prądu i kanalizacji jest na planie działki, w warstwie „Przyłącza”.
 
 Wartości są orientacyjne. Przed zamówieniem mebli trzeba zmierzyć pomieszczenia na miejscu.
 
